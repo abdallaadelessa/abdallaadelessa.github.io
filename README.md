@@ -4,11 +4,12 @@
 
 [Visit my portfolio](https://abdallaadelessa.github.io/) · [LinkedIn](https://www.linkedin.com/in/abdallaadelessa/) · [GitHub](https://github.com/abdallaadelessa)
 
-I’m a Staff Software Engineer with over 13 years of experience in Android development. I work on Core Android in Yelp’s Developer Experience department, where I build shared libraries, tools and testing infrastructure that help other engineers develop reliable mobile apps.
+I’m a Staff Software Engineer with over 13 years of experience in Android development. I work on Core Android in Yelp’s Developer Experience department, where I build shared libraries, developer tools and testing infrastructure. I use AI to automate repetitive work and speed up engineering projects.
 
 You’ll find projects covering:
 
 - Android architecture and developer experience
+- AI skills, agent-ready developer tools and AI-assisted release scheduling
 - Automated UI testing and test infrastructure
 - JVM bytecode instrumentation and performance engineering
 - Release automation and application reliability
