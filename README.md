@@ -4,9 +4,9 @@
 
 [Visit my portfolio](https://abdallaadelessa.github.io/) · [LinkedIn](https://www.linkedin.com/in/abdallaadelessa/) · [GitHub](https://github.com/abdallaadelessa)
 
-I specialize in Android platform engineering, mobile architecture, developer tooling, and AI-assisted engineering automation. I have over 13 years of experience building mobile applications and shared infrastructure, and currently work on Core Android within Developer Experience at Yelp.
+I’m a Staff Software Engineer with over 13 years of experience in Android development. I work on Core Android in Yelp’s Developer Experience department, where I build shared libraries, tools and testing infrastructure that help other engineers develop reliable mobile apps.
 
-The portfolio showcases selected work in:
+You’ll find projects covering:
 
 - Android architecture and developer experience
 - Automated UI testing and test infrastructure
@@ -16,10 +16,10 @@ The portfolio showcases selected work in:
 
 ## About this website
 
-The site is built with HTML and CSS and hosted on GitHub Pages. It has no build dependencies.
+The site is built with HTML and CSS and hosted on GitHub Pages. You can open it in a browser directly.
 
 - `index.html` contains the portfolio content, responsive styles, and structured profile metadata.
-- `.nojekyll` enables straightforward static-file hosting on GitHub Pages.
+- `.nojekyll` tells GitHub Pages to serve the static files directly.
 
 ## Local development
 
