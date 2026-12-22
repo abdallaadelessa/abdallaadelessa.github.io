@@ -17,9 +17,17 @@ You’ll find projects covering:
 
 ## About this website
 
-The site is built with HTML and CSS and hosted on GitHub Pages. You can open it in a browser directly.
+The site is built with plain HTML, CSS and JavaScript, with no build step, and hosted on GitHub Pages. You can open it in a browser directly.
 
-- `index.html` contains the portfolio content, responsive styles, and structured profile metadata.
+- `index.html` is the main portfolio page (English), with structured profile metadata.
+- `case-studies/` holds the in-depth case studies (`yelp-android-cli.html`, `flatwhite.html`, `okresponse.html`, `compose-tracing.html`) of selected projects.
+- `cv/index.html` is the printable CV (2 pages, A4), and `cv/Abdullah_Essa.pdf` is the PDF made from it.
+- `impressum.html` is the legal notice and privacy information (Impressum & Datenschutz).
+- `404.html` is the "page not found" page.
+- `assets/css/styles.css` holds all styles, including light and dark themes.
+- `assets/js/main.js` handles the theme toggle, the email link, scroll effects and the category navigation.
+- `assets/img/` holds the favicon, the social preview image, the Azan Munich screenshots and the Backstack Viewer screenshot.
+- `robots.txt` and `sitemap.xml` help search engines index the site.
 - `.nojekyll` tells GitHub Pages to serve the static files directly.
 
 ## Local development

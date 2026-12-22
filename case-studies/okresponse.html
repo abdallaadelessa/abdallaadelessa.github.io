@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Case study: OkResponse: Network Recording &amp; Replay | Abdullah Essa</title>
+  <meta name="description" content="How I built OkResponse, a tool that records real server responses once and replays them in Android UI and performance tests, so every run sees the same data.">
+  <meta name="author" content="Abdullah Essa">
+  <link rel="canonical" href="https://abdallaadelessa.github.io/case-studies/okresponse.html">
+  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Abdullah Essa">
+  <meta property="og:title" content="Case study: OkResponse: Network Recording &amp; Replay">
+  <meta property="og:description" content="How I built OkResponse, a tool that records real server responses once and replays them in Android UI and performance tests, so every run sees the same data.">
+  <meta property="og:url" content="https://abdallaadelessa.github.io/case-studies/okresponse.html">
+  <meta property="og:image" content="https://abdallaadelessa.github.io/assets/img/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#183247" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0B141B" media="(prefers-color-scheme: dark)">
+  <script>
+    (function () {
+      var root = document.documentElement;
+      root.classList.add("js");
+      try {
+        var theme = localStorage.getItem("theme");
+        if (theme) root.dataset.theme = theme;
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="../assets/css/styles.css">
+</head>
+
+<body class="case-page" data-cat="testing">
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-arrow-up" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10z"/></symbol>
+  </svg>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="top" id="top">
+    <div class="shell">
+      <nav class="nav" aria-label="Main">
+        <a class="brand" href="../index.html">Abdullah Essa</a>
+        <div class="nav-right">
+          <ul class="navlinks">
+            <li><a href="../index.html#work">Projects</a></li>
+            <li><a href="../index.html#experience">Experience</a></li>
+            <li><a href="../index.html#contact">Contact</a></li>
+          </ul>
+          <button class="theme-toggle" type="button" aria-label="Switch color theme">
+            <svg class="icon icon-moon" aria-hidden="true"><use href="#i-moon"/></svg>
+            <svg class="icon icon-sun" aria-hidden="true"><use href="#i-sun"/></svg>
+          </button>
+        </div>
+      </nav>
+      <div class="hero case-hero">
+        <div>
+          <p class="eyebrow">Case study · Testing infrastructure</p>
+          <h1>OkResponse: Network Recording &amp; Replay</h1>
+          <p class="lead">Record real server responses once, then replay them in every test run, so tests see exactly the same data each time.</p>
+          <p>I built OkResponse so that UI tests and performance tests no longer break when live data changes. It sits inside the app's network layer, below the feature code.</p>
+          <div class="actions">
+            <a class="button" href="../index.html#okresponse"><span aria-hidden="true">←</span> Back to projects</a>
+          </div>
+        </div>
+        <dl class="profile">
+          <div>
+            <dt>My role</dt>
+            <dd>Designed and built it</dd>
+          </div>
+          <div>
+            <dt>Launched</dt>
+            <dd>November 2024</dd>
+          </div>
+          <div>
+            <dt>Used in</dt>
+            <dd>UI tests, performance tests, Baseline Profiles</dd>
+          </div>
+          <div>
+            <dt>Stack</dt>
+            <dd>Kotlin · OkHttp · YAML · Gradle · ADB</dd>
+          </div>
+        </dl>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <section class="content shell" aria-labelledby="results-title">
+      <div class="section-head">
+        <h2 id="results-title">Results at a glance</h2>
+      </div>
+      <ul class="stats" aria-label="Results in numbers">
+        <li><strong>1×</strong><span>record once, replay on every run</span></li>
+        <li><strong>4</strong><span>strategies for missing responses</span></li>
+        <li><strong>2</strong><span>apps supported: Consumer and Business</span></li>
+        <li><strong>3</strong><span>uses: UI tests, Macrobenchmark, Baseline Profiles</span></li>
+        <li><strong>YAML</strong><span>readable recordings stored with the tests</span></li>
+        <li><strong>CLI + AI</strong><span>record and refresh from the command line or an AI agent</span></li>
+      </ul>
+    </section>
+
+    <section class="content shell case-section" aria-labelledby="problem-title">
+      <div class="section-head">
+        <h2 id="problem-title">The problem</h2>
+      </div>
+      <div class="case-prose">
+        <p>End-to-end tests and performance tests talk to real servers. When the data changes, for example when a business updates its opening hours or a review is added, a test that passed yesterday fails today, even though the app is fine.</p>
+        <p>Mocking every response by hand is not realistic for a full user journey. A search flow alone calls several APIs with large, deeply nested responses. Writing those by hand is slow and error-prone.</p>
+      </div>
+    </section>
+
+    <section class="content shell case-section" aria-labelledby="approach-title">
+      <div class="section-head">
+        <h2 id="approach-title">My approach</h2>
+      </div>
+      <div class="skills-list">
+        <div>
+          <h3>Record by using the app</h3>
+          <p>An engineer starts the recorder and simply uses the app. Every API response on every screen is captured. The responses are then pulled from the device as readable YAML files, grouped under a label like <code>qa/search/keyword-search</code>.</p>
+        </div>
+        <div>
+          <h3>Replay with one test rule</h3>
+          <p>A test adds one rule with the label to replay. From then on, every network call in that test is answered from the recording, so every run sees the same data.</p>
+        </div>
+        <div>
+          <h3>Clear rules for missing data</h3>
+          <p>Each test chooses what happens when a response is missing: fail, return a server error, fetch it from the network, or fetch and record it for next time.</p>
+        </div>
+        <div>
+          <h3>Stable request matching</h3>
+          <p>Each request gets a fingerprint from its URL, method and body. Values that change on every run, such as timestamps, can be ignored or replaced, and tests can define their own matching when needed.</p>
+        </div>
+        <div>
+          <h3>Readable logs</h3>
+          <p>Every recorded, replayed or fetched response is logged with its URL and fingerprint, so it's easy to see why a test got the data it did.</p>
+        </div>
+        <div>
+          <h3>Part of the developer CLI</h3>
+          <p>Recording, replay and cleanup are also commands in the Android developer CLI, and an AI skill lets coding agents refresh recordings when a test needs new data.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="content shell case-section" aria-labelledby="examples-title">
+      <div class="section-head">
+        <h2 id="examples-title">How it works</h2>
+        <p>Simplified examples. Names are illustrative, not Yelp's code.</p>
+      </div>
+      <div class="case-examples">
+        <figure class="terminal" aria-label="Record a flow">
+          <div class="terminal-bar"><span></span><span></span><span></span><em>Record a flow</em></div>
+<pre><code><span class="t-prompt">$</span> yelp-android okresponse record --label qa/search --consumer
+<span class="t-c"># use the app: search, open a business, read reviews</span>
+<span class="t-prompt">$</span> yelp-android okresponse pull --label qa/search --dest ./fixtures --consumer
+<span class="t-prompt">$</span> yelp-android okresponse status --consumer</code></pre>
+        </figure>
+        <figure class="terminal" aria-label="SearchTest.kt">
+          <div class="terminal-bar"><span></span><span></span><span></span><em>SearchTest.kt</em></div>
+<pre><code><span class="t-k">class</span> SearchTest {
+    <span class="t-a">@get:Rule</span>
+    <span class="t-k">val</span> responses = OkResponseTestRule(
+        label = <span class="t-s">"qa/search"</span>,
+        strategy = SERVER_ERROR, <span class="t-c">// missing response = HTTP 500</span>
+    )
+
+    <span class="t-a">@Test</span>
+    <span class="t-a">@OkResponseLabel(label = "qa/search/no-results")</span>
+    <span class="t-k">fun</span> showsEmptyState() { ... }
+}</code></pre>
+        </figure>
+        <figure class="terminal" aria-label="Missing-response strategies">
+          <div class="terminal-bar"><span></span><span></span><span></span><em>Missing-response strategies</em></div>
+<pre><code><span class="t-k">FAIL</span>                 throw, so the test fails
+<span class="t-k">SERVER_ERROR</span>         answer with HTTP 500
+<span class="t-k">FETCH_FROM_NETWORK</span>   call the real server
+<span class="t-k">RECORD</span>               call the server and save it</code></pre>
+        </figure>
+        <figure class="terminal" aria-label="Logcat">
+          <div class="terminal-bar"><span></span><span></span><span></span><em>Logcat</em></div>
+<pre><code>Replaying label 'qa/search' with strategy 'RECORD'
+
+Response was replayed successfully!
+Hash: f78788604f6b7d4bc43af9817fd73c0a
+Method: GET
+
+Missing response fetched and recorded!
+Method: GET</code></pre>
+        </figure>
+      </div>
+    </section>
+
+    <section class="content shell case-section" aria-labelledby="impact-title">
+      <div class="section-head">
+        <h2 id="impact-title">Impact</h2>
+      </div>
+      <div class="case-prose">
+        <ul class="highlights">
+          <li>Made UI tests, performance tests and Baseline Profile generation repeatable and independent of changing backend data.</li>
+          <li>Together with FlatWhite, it powers the automated search tests that reduced the need for manual release testing.</li>
+          <li>Performance tests measure the app, not the server: Macrobenchmark runs replay the same responses, so results are comparable between versions.</li>
+          <li>Recording is now one command in the developer CLI, and an AI skill lets coding agents refresh recordings and fix unstable request fingerprints.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="content shell case-section" aria-labelledby="learned-title">
+      <div class="section-head">
+        <h2 id="learned-title">What I learned</h2>
+      </div>
+      <div class="case-prose">
+        <p>Recording real traffic beats hand-written mocks for full user journeys, but only if matching is predictable. Most of the work was in making request fingerprints stable and making the tool explain what it did, so engineers could trust and debug it.</p>
+      </div>
+      <div class="actions">
+        <a class="button primary" href="../index.html#work">See more projects <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        <a class="button js-email" href="../index.html#contact" data-user="abdalla.essa92" data-domain="gmail.com"><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg> Email me</a>
+      </div>
+    </section>
+  </main>
+
+  <a class="to-top" href="#top" aria-label="Back to top"><svg class="icon" aria-hidden="true"><use href="#i-arrow-up"/></svg></a>
+
+  <footer class="footer shell">
+    <span>© <span id="year">2026</span> Abdullah Essa · <a href="../impressum.html">Impressum &amp; Privacy</a></span>
+    <a href="../index.html">Back to portfolio <span aria-hidden="true">↑</span></a>
+  </footer>
+  <script src="../assets/js/main.js" defer></script>
+</body>
+
+</html>

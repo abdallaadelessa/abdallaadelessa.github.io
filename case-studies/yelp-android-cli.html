@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Case study: Yelp Android Developer CLI | Abdullah Essa</title>
+  <meta name="description"
+    content="How I designed and shipped a single command-line tool that gives Android engineers and AI coding agents one consistent way to run everyday development workflows.">
+  <meta name="author" content="Abdullah Essa">
+  <link rel="canonical" href="https://abdallaadelessa.github.io/case-studies/yelp-android-cli.html">
+  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Abdullah Essa">
+  <meta property="og:title" content="Case study: Yelp Android Developer CLI">
+  <meta property="og:description"
+    content="One command-line tool for Android engineers and AI coding agents: 12+ commands, structured JSON output and built-in AI skills.">
+  <meta property="og:url" content="https://abdallaadelessa.github.io/case-studies/yelp-android-cli.html">
+  <meta property="og:image" content="https://abdallaadelessa.github.io/assets/img/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#183247" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0B141B" media="(prefers-color-scheme: dark)">
+  <script>
+    (function () {
+      var root = document.documentElement;
+      root.classList.add("js");
+      try {
+        var theme = localStorage.getItem("theme");
+        if (theme) root.dataset.theme = theme;
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="../assets/css/styles.css">
+</head>
+
+<body class="case-page">
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <symbol id="i-terminal" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 9l3 3-3 3M12 15h5"/></symbol>
+    <symbol id="i-ai" viewBox="0 0 24 24"><path d="M12 3l1.8 4.7 4.7 1.8-4.7 1.8L12 16l-1.8-4.7-4.7-1.8 4.7-1.8z"/><path d="M19 15l.8 2.2 2.2.8-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-arrow-up" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10z"/></symbol>
+  </svg>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="top" id="top">
+    <div class="shell">
+      <nav class="nav" aria-label="Main">
+        <a class="brand" href="../index.html">Abdullah Essa</a>
+        <div class="nav-right">
+          <ul class="navlinks">
+            <li><a href="../index.html#work">Projects</a></li>
+            <li><a href="../index.html#experience">Experience</a></li>
+            <li><a href="../index.html#contact">Contact</a></li>
+          </ul>
+          <button class="theme-toggle" type="button" aria-label="Switch color theme">
+            <svg class="icon icon-moon" aria-hidden="true"><use href="#i-moon"/></svg>
+            <svg class="icon icon-sun" aria-hidden="true"><use href="#i-sun"/></svg>
+          </button>
+        </div>
+      </nav>
+      <div class="hero case-hero">
+        <div>
+          <p class="eyebrow">Case study · Developer tools &amp; AI</p>
+          <h1>Yelp Android Developer CLI</h1>
+          <p class="lead">One command-line tool that gives Android engineers and AI coding agents the same simple way
+            to run everyday development tasks.</p>
+          <p>I proposed, designed and shipped the CLI in under two months as part of Yelp's Core Android team. It
+            brings tools that used to live in separate places under one interface, and it was built from day one to be
+            used by AI agents as easily as by people.</p>
+          <div class="actions">
+            <a class="button" href="../index.html#flagship-cli"><span aria-hidden="true">←</span> Back to projects</a>
+          </div>
+        </div>
+        <dl class="profile">
+          <div>
+            <dt>My role</dt>
+            <dd>Proposed, designed and built it</dd>
+          </div>
+          <div>
+            <dt>Timeline</dt>
+            <dd>Under two months · launched August 2026</dd>
+          </div>
+          <div>
+            <dt>Users</dt>
+            <dd>60+ Android engineers and their AI agents</dd>
+          </div>
+          <div>
+            <dt>Stack</dt>
+            <dd>Kotlin/JVM · ADB · JSON · Jenkins</dd>
+          </div>
+        </dl>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <section class="content shell" aria-labelledby="results-title">
+      <div class="section-head">
+        <h2 id="results-title">Results at a glance</h2>
+      </div>
+      <ul class="stats" aria-label="CLI results in numbers">
+        <li><strong>12+</strong><span>commands in one tool</span></li>
+        <li><strong>400+</strong><span>uses in the first weeks</span></li>
+        <li><strong>70%+</strong><span>of use by AI agents</span></li>
+        <li><strong>60+</strong><span>engineers it was built for</span></li>
+        <li><strong>2</strong><span>apps supported: Consumer and Business</span></li>
+        <li><strong>&lt; 2 months</strong><span>from proposal to launch</span></li>
+      </ul>
+    </section>
+
+    <section class="content shell case-section" aria-labelledby="problem-title">
+      <div class="section-head">
+        <h2 id="problem-title">The problem</h2>
+      </div>
+      <div class="case-prose">
+        <p>Everyday Android work needs many small setup steps: logging in with a test account, switching between
+          production and test servers, turning a feature experiment on or off, recording network responses for tests,
+          or finding out why a CI build failed. Each of these lived in a different tool, with its own commands and
+          its own way of reporting results.</p>
+        <p>That cost engineers time, and it made automation hard. It was even harder for AI coding agents: every tool
+          had a different interface that an agent had to discover or guess, and most of the output was written for
+          people, not for programs.</p>
+      </div>
+    </section>
+
+    <section class="content shell case-section" aria-labelledby="approach-title">
+      <div class="section-head">
+        <h2 id="approach-title">My approach</h2>
+      </div>
+      <div class="skills-list">
+        <div>
+          <h3>One interface for everything</h3>
+          <p>Every workflow is a command with the same shape: <code>yelp-android &lt;command&gt; &lt;action&gt;
+              --consumer|--biz</code>. Built-in help on every level and tab completion for Bash, Zsh and Fish make
+            commands easy to discover without reading docs.</p>
+        </div>
+        <div>
+          <h3>Talks to the running app</h3>
+          <p>The CLI talks to the debug build of the app on a device over ADB (Android Debug Bridge), using a
+            versioned protocol. This lets it read and change app state, such as the logged-in user or experiment values,
+            without rebuilding the app.</p>
+        </div>
+        <div>
+          <h3>Readable and machine-readable</h3>
+          <p>Every command returns clear terminal output for people and structured JSON for scripts and AI agents. The
+            same command works in a terminal, in CI and inside an agent session.</p>
+        </div>
+        <div>
+          <h3>AI skills built in</h3>
+          <p>The CLI ships with skill bundles: short instructions that teach AI coding agents when and how to use each
+            command. The CLI installs and updates them, reports which ones are out of date, and never touches skills
+            that people wrote themselves.</p>
+        </div>
+        <div>
+          <h3>Health check first</h3>
+          <p>An <code>adb-doctor</code> command checks that a device is connected, the app is installed and running,
+            and the app is ready to receive commands. Engineers and agents can find setup problems before they start a
+            task.</p>
+        </div>
+        <div>
+          <h3>Shipped with the codebase</h3>
+          <p>The CLI lives in the main Android repository, so there is nothing to install. A CI job keeps the CLI and
+            its AI skills in sync with the code.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="content shell case-section" aria-labelledby="commands-title">
+      <div class="section-head">
+        <h2 id="commands-title">What it can do</h2>
+        <p>A few examples from the first release.</p>
+      </div>
+      <div class="case-examples">
+        <figure class="terminal" aria-label="Example: inspect the navigation backstack">
+          <div class="terminal-bar"><span></span><span></span><span></span><em>See which screens are open</em></div>
+<pre><code><span class="t-prompt">$</span> yelp-android backstack dump --biz
+╭ Task #21
+│
+│  ▶ RootSingleActivity
+│    └ NavHostFragment
+│        ├ HomeFragment <b>●</b>
+│        ├ SearchFragment
+│        └ StartFragment
+╰
+<b>●</b> current screen · ▶ ⏸ ⏹ lifecycle state</code></pre>
+        </figure>
+        <figure class="terminal" aria-label="Example: test account and experiments">
+          <div class="terminal-bar"><span></span><span></span><span></span><em>Set up a test session</em></div>
+<pre><code><span class="t-prompt">$</span> yelp-android auth login --user &lt;email&gt; --consumer
+<span class="t-prompt">$</span> yelp-android auth env staging --consumer
+<span class="t-c"># bunsen: Yelp's in-house experiment platform</span>
+<span class="t-prompt">$</span> yelp-android bunsen set &lt;experiment&gt; enabled --consumer
+<span class="t-prompt">$</span> yelp-android bunsen list --overridden --consumer</code></pre>
+        </figure>
+        <figure class="terminal" aria-label="Example: network fixtures and memory">
+          <div class="terminal-bar"><span></span><span></span><span></span><em>Record traffic, check memory</em></div>
+<pre><code><span class="t-prompt">$</span> yelp-android okresponse record --label checkout --consumer
+<span class="t-prompt">$</span> yelp-android okresponse replay --label checkout --consumer
+<span class="t-prompt">$</span> yelp-android memory dump --consumer --watch
+<span class="t-prompt">$</span> yelp-android memory capture --consumer</code></pre>
+        </figure>
+        <figure class="terminal" aria-label="Example: CI failures and device health">
+          <div class="terminal-bar"><span></span><span></span><span></span><em>Debug CI and devices</em></div>
+<pre><code><span class="t-prompt">$</span> yelp-android ci-failures analyze --job &lt;job&gt; --build &lt;n&gt; --wait
+<span class="t-prompt">$</span> yelp-android adb-doctor --consumer
+  <b>✓</b> device connected
+  <b>✓</b> app installed
+  <b>✓</b> app running
+  <b>✓</b> app ready for commands</code></pre>
+        </figure>
+      </div>
+    </section>
+
+    <section class="content shell case-section" aria-labelledby="impact-title">
+      <div class="section-head">
+        <h2 id="impact-title">Impact</h2>
+      </div>
+      <div class="case-prose">
+        <ul class="highlights">
+          <li>Used 400+ times in the first weeks after launch, and more than 70% of that use came from AI agents. The
+            design goal of "easy for agents" worked in practice.</li>
+          <li>Faster account and experiment setup shortened team bug bashes.</li>
+          <li>Grew from the first release to 12+ commands, including deep-link checks, crash and stability queries,
+            Google Play rollout status and crowdtesting results.</li>
+          <li>Needed sign-off from 5+ teams. I wrote the proposal, aligned the teams and supported them after
+            launch.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="content shell case-section" aria-labelledby="learned-title">
+      <div class="section-head">
+        <h2 id="learned-title">What I learned</h2>
+      </div>
+      <div class="case-prose">
+        <p>Designing for AI agents made the tool better for people too. Consistent commands, clear errors, a health
+          check before each task and structured output help everyone. Shipping the instructions for agents together
+          with the tool, and keeping them in sync automatically, matters as much as the commands themselves.</p>
+      </div>
+      <div class="actions">
+        <a class="button primary" href="../index.html#work">See more projects <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        <a class="button js-email" href="../index.html#contact" data-user="abdalla.essa92" data-domain="gmail.com"><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg> Email me</a>
+      </div>
+    </section>
+  </main>
+
+  <a class="to-top" href="#top" aria-label="Back to top"><svg class="icon" aria-hidden="true"><use href="#i-arrow-up"/></svg></a>
+
+  <footer class="footer shell">
+    <span>© <span id="year">2026</span> Abdullah Essa · <a href="../impressum.html">Impressum &amp; Privacy</a></span>
+    <a href="../index.html">Back to portfolio <span aria-hidden="true">↑</span></a>
+  </footer>
+  <script src="../assets/js/main.js" defer></script>
+</body>
+
+</html>

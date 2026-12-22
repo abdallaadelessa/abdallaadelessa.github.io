@@ -1,0 +1,631 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <title>Abdullah Essa – CV</title>
+  <meta name="robots" content="noindex">
+  <style>
+    @page {
+      size: A4;
+      margin: 0;
+    }
+
+    :root {
+      --ink: #1F2933;
+      --muted: #556574;
+      --line: #DCE3E9;
+      --navy: #183247;
+      --navy-2: #22405A;
+      --accent: #2C6387;
+      --chip: #EEF3F6;
+      --ai: #7C5CC4;
+      --platform: #2F7FB5;
+      --testing: #1E9A78;
+      --performance: #D9772B;
+      --release: #C2477F;
+      --product: #2A93A8;
+      --lead: #46596A;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      color: var(--ink);
+      font-size: 9.2pt;
+      line-height: 1.5;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    .page {
+      width: 210mm;
+      height: 297mm;
+      overflow: hidden;
+      position: relative;
+      page-break-after: always;
+      break-after: page;
+    }
+
+    .page:last-child {
+      page-break-after: auto;
+      break-after: auto;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    /* Header band */
+    .band {
+      background: radial-gradient(120% 140% at 100% 0%, #2B5878 0%, transparent 55%),
+        radial-gradient(80% 120% at 0% 100%, #3B3570 0%, transparent 55%), var(--navy);
+      color: #EDF2F5;
+      padding: 9mm 15mm 7mm;
+    }
+
+    .band.slim {
+      padding: 6mm 15mm 5mm;
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+    }
+
+    .band.slim strong {
+      font-size: 12pt;
+      letter-spacing: -.01em;
+    }
+
+    .band.slim span {
+      font-size: 8pt;
+      color: #C4D0D9;
+    }
+
+    .eyebrow {
+      margin: 0 0 2mm;
+      font-size: 7.4pt;
+      font-weight: 700;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      color: #9FC3DA;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 25pt;
+      line-height: 1.05;
+      letter-spacing: -.03em;
+    }
+
+    .lead {
+      margin: 2mm 0 3.5mm;
+      font-size: 10.5pt;
+      color: #DCE6EE;
+    }
+
+    .contact {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.5mm 5mm;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      font-size: 8pt;
+      color: #C4D0D9;
+    }
+
+    .contact li::before {
+      content: "";
+      display: inline-block;
+      width: 4px;
+      height: 4px;
+      margin-right: 6px;
+      border-radius: 50%;
+      background: #6FCDB0;
+      vertical-align: middle;
+    }
+
+    .body {
+      padding: 5mm 15mm 0;
+    }
+
+    /* Stats */
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 3mm;
+      margin: 0 0 4.5mm;
+      padding: 0;
+      list-style: none;
+    }
+
+    .stats li {
+      padding: 2.6mm 3.2mm;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      background: #FAFCFD;
+    }
+
+    .stats strong {
+      display: block;
+      font-size: 15pt;
+      line-height: 1.1;
+      color: var(--accent);
+      letter-spacing: -.02em;
+    }
+
+    .stats span {
+      display: block;
+      font-size: 7.8pt;
+      line-height: 1.35;
+      color: var(--muted);
+    }
+
+    h2 {
+      display: flex;
+      align-items: center;
+      gap: 2.5mm;
+      margin: 0 0 2.5mm;
+      font-size: 8pt;
+      font-weight: 800;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      color: var(--navy);
+    }
+
+    h2::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: var(--line);
+    }
+
+    section {
+      margin-bottom: 4.5mm;
+    }
+
+    .summary {
+      margin: 0;
+      color: #33414D;
+    }
+
+    /* Roles */
+    .role-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 4mm;
+    }
+
+    .role-head h3 {
+      margin: 0;
+      font-size: 10pt;
+      letter-spacing: -.01em;
+    }
+
+    .role-head h3 span {
+      font-weight: 500;
+      color: var(--muted);
+    }
+
+    .period {
+      white-space: nowrap;
+      font-size: 7.8pt;
+      font-weight: 600;
+      color: var(--accent);
+    }
+
+    .sub {
+      margin: .5mm 0 2.5mm;
+      font-size: 7.8pt;
+      color: var(--muted);
+    }
+
+    /* Highlight groups */
+    .areas {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2.8mm;
+    }
+
+    .area {
+      --c: var(--accent);
+      border: 1px solid var(--line);
+      border-top: 2.5px solid var(--c);
+      border-radius: 6px;
+      padding: 2.6mm 3.4mm;
+      break-inside: avoid;
+    }
+
+    .area h4 {
+      margin: 0 0 1.8mm;
+      font-size: 7.6pt;
+      font-weight: 800;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--c);
+    }
+
+    .area ul {
+      margin: 0;
+      padding-left: 3.4mm;
+    }
+
+    .area li {
+      margin: 0 0 1.1mm;
+    }
+
+    .area li::marker {
+      color: var(--c);
+    }
+
+    .area li:last-child {
+      margin-bottom: 0;
+    }
+
+    .area b {
+      color: var(--ink);
+    }
+
+    .area.wide {
+      grid-column: 1 / -1;
+    }
+
+    .ai { --c: var(--ai); }
+    .platform { --c: var(--platform); }
+    .testing { --c: var(--testing); }
+    .performance { --c: var(--performance); }
+    .release { --c: var(--release); }
+    .product { --c: var(--product); }
+    .lead-area { --c: var(--lead); }
+
+    /* Earlier roles */
+    .roles {
+      display: grid;
+      gap: 3mm;
+    }
+
+    .role p {
+      margin: 0;
+    }
+
+    .role ul {
+      margin: 1mm 0 0;
+      padding-left: 3.4mm;
+    }
+
+    .role li {
+      margin: 0 0 .6mm;
+    }
+
+    .early {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1mm 6mm;
+      margin: 1.5mm 0 0;
+      padding: 0;
+      list-style: none;
+      font-size: 8pt;
+    }
+
+    .early li {
+      display: flex;
+      justify-content: space-between;
+      border-bottom: 1px dotted var(--line);
+      padding-bottom: .6mm;
+    }
+
+    .early span {
+      color: var(--muted);
+    }
+
+    /* Projects */
+    .projects {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2.6mm;
+    }
+
+    .projects .area p {
+      margin: 0;
+    }
+
+    /* Skills */
+    .skills {
+      display: grid;
+      grid-template-columns: 28mm 1fr;
+      gap: 2.4mm 3mm;
+      align-items: baseline;
+    }
+
+    .skills dt {
+      font-size: 7.6pt;
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    .skills dd {
+      margin: 0;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.2mm;
+    }
+
+    .chip {
+      padding: .5mm 2mm;
+      border-radius: 4px;
+      background: var(--chip);
+      color: #445663;
+      font-size: 7.8pt;
+    }
+
+    .chip.key {
+      background: #DCE9F2;
+      color: var(--navy);
+      font-weight: 600;
+    }
+
+    .two {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6mm;
+    }
+
+    .two p {
+      margin: 0 0 1mm;
+    }
+
+    .muted {
+      color: var(--muted);
+    }
+
+    .footer {
+      position: absolute;
+      left: 15mm;
+      right: 15mm;
+      bottom: 6mm;
+      display: flex;
+      justify-content: space-between;
+      font-size: 7pt;
+      color: #8A99A6;
+      border-top: 1px solid var(--line);
+      padding-top: 2mm;
+    }
+  </style>
+</head>
+
+<body>
+  <!-- PAGE 1 -->
+  <div class="page">
+    <header class="band">
+      <p class="eyebrow">Staff Software Engineer · Core Android</p>
+      <h1>Abdullah Essa</h1>
+      <p class="lead">I build the platforms that help Android teams ship faster and safer.</p>
+      <ul class="contact">
+        <li>Munich, Germany</li>
+        <li>+49 176 56824387</li>
+        <li><a href="mailto:abdalla.essa92@gmail.com">abdalla.essa92@gmail.com</a></li>
+        <li><a href="https://www.linkedin.com/in/abdallaadelessa/">linkedin.com/in/abdallaadelessa</a></li>
+        <li><a href="https://github.com/abdallaadelessa">github.com/abdallaadelessa</a></li>
+        <li><a href="https://abdallaadelessa.github.io/">abdallaadelessa.github.io</a></li>
+      </ul>
+    </header>
+
+    <div class="body">
+      <ul class="stats">
+        <li><strong>13+</strong><span>years of Android development</span></li>
+        <li><strong>60+</strong><span>engineers use my developer tools</span></li>
+        <li><strong>30+</strong><span>projects delivered at Yelp</span></li>
+        <li><strong>750+</strong><span>pull requests authored</span></li>
+      </ul>
+
+      <section>
+        <h2>Profile</h2>
+        <p class="summary">Staff Software Engineer with 13+ years in Android and core platform work since 2018. I build
+          developer tools, shared libraries and testing infrastructure, use AI to automate repetitive work, and lead
+          cross-team architecture projects.</p>
+      </section>
+
+      <section>
+        <h2>Experience</h2>
+        <div class="role-head">
+          <h3>Yelp <span>· Staff Software Engineer</span></h3>
+          <span class="period">Apr 2022 – Present</span>
+        </div>
+        <p class="sub">Core Android, Developer Experience · Munich, Germany</p>
+
+        <div class="areas">
+          <div class="area ai">
+            <h4>AI &amp; developer productivity</h4>
+            <ul>
+              <li><b>Android developer CLI:</b> one command-line tool for everyday tasks like test logins, experiments
+                and CI failure analysis, built for engineers and AI agents. 400+ uses in the first weeks, 70%+ by AI.</li>
+              <li><b>AI-assisted migration:</b> turned my navigation patterns into AI agent instructions, cutting a
+                major screen migration from 25+ engineer-weeks to about one.</li>
+            </ul>
+          </div>
+          <div class="area platform">
+            <h4>Platform &amp; architecture</h4>
+            <ul>
+              <li><b>AndroidX Navigation:</b> led several milestones of the move to Google's standard navigation
+                library and migrated the highest-traffic screens, keeping Back, deep links and state working.</li>
+              <li><b>State restoration:</b> one shared framework that keeps user input, data and scroll position when
+                Android rebuilds a screen.</li>
+              <li><b>Log redaction:</b> an annotation that hides sensitive fields in logs, built with bytecode
+                instrumentation.</li>
+            </ul>
+          </div>
+          <div class="area testing">
+            <h4>Testing &amp; quality</h4>
+            <ul>
+              <li><b>FlatWhite:</b> an in-house UI testing framework where tests read like user steps and retry
+                while screens load. 40+ tests that caught release-blocking bugs.</li>
+              <li><b>OkResponse:</b> records real server responses and replays them, so tests see the same data on
+                every run.</li>
+              <li><b>Deep-link checker</b> and <b>screenshot tests in CI</b> (190+ per pull request).</li>
+            </ul>
+          </div>
+          <div class="area performance">
+            <h4>Performance &amp; observability</h4>
+            <ul>
+              <li><b>Compose performance tracing:</b> one annotation shows how fast a UI element draws and how often
+                it redraws, using build-time bytecode changes. Adopted by 6+ teams.</li>
+              <li><b>Startup monitoring:</b> times every main-thread method at startup; found the main cause of slow
+                app start.</li>
+              <li><b>Daily performance tests:</b> Macrobenchmark runs on every alpha build; StepFit flags slowdowns.</li>
+            </ul>
+          </div>
+          <div class="area release">
+            <h4>Release engineering</h4>
+            <ul>
+              <li><b>Firebase App Distribution:</b> moved test builds off Google Play, so they no longer delay public
+                releases.</li>
+              <li><b>Release automation:</b> Kotlin release scripts, schedule sync, crash and QA tickets, and an
+                AI-assisted release-manager schedule.</li>
+            </ul>
+          </div>
+          <div class="area lead-area">
+            <h4>Leadership</h4>
+            <ul>
+              <li>Led 9+ multi-month projects and migrations across 8+ feature teams; aligned 5+ teams to launch the
+                CLI.</li>
+              <li>7+ tech specs, 15+ guides and 17+ blog posts; mentor for engineers on 6+ teams.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+    </div>
+    <div class="footer"><span>Abdullah Essa · Staff Software Engineer</span><span>abdallaadelessa.github.io · 1 / 2</span></div>
+  </div>
+
+  <!-- PAGE 2 -->
+  <div class="page">
+    <header class="band slim">
+      <strong>Abdullah Essa</strong>
+      <span>Staff Software Engineer · Core Android, Developer Experience</span>
+    </header>
+    <div class="body">
+      <section>
+        <h2>Experience (continued)</h2>
+        <div class="roles">
+          <div class="role">
+            <div class="role-head">
+              <h3>CHECK24 <span>· Senior Android Developer</span></h3>
+              <span class="period">Dec 2018 – Mar 2022</span>
+            </div>
+            <p class="sub">Core Android · Munich, Germany · Germany's largest comparison portal</p>
+            <ul>
+              <li>Joined the Core Android team, which owns the shared foundation that every feature team in the app builds on.</li>
+              <li>Built shared Android libraries for common needs across the app, so feature teams did not each solve the same problems.</li>
+              <li>Advised feature teams on architecture decisions and helped them adopt the shared libraries.</li>
+            </ul>
+          </div>
+          <div class="role">
+            <div class="role-head">
+              <h3>NEXT Munich <span>· Mobile Apps Developer</span></h3>
+              <span class="period">Jul 2017 – Nov 2018</span>
+            </div>
+            <p class="sub">Munich, Germany · Digital agency building apps for its clients</p>
+            <ul>
+              <li>Developed Android apps for agency clients, from new features to release.</li>
+              <li>Improved app stability and reliability across client projects.</li>
+            </ul>
+          </div>
+          <div class="role">
+            <div class="role-head">
+              <h3>Vodafone International Services <span>· Senior Mobile Apps Developer</span></h3>
+              <span class="period">Oct 2016 – Jul 2017</span>
+            </div>
+            <p class="sub">Cairo, Egypt · Vodafone's technology hub for its European markets</p>
+            <ul>
+              <li>Developed and maintained MeinVodafone, Vodafone Germany's official app where customers manage their contracts, usage and bills.</li>
+            </ul>
+          </div>
+          <div class="role">
+            <div class="role-head">
+              <h3>Link Development <span>· Senior Mobile Apps Developer</span></h3>
+              <span class="period">Dec 2015 – Oct 2016</span>
+            </div>
+            <p class="sub">Cairo, Egypt · Software company building digital products across the Middle East</p>
+            <ul>
+              <li>Developed Android apps for client projects, including Orange Money, Orange Egypt's official app for sending and receiving money.</li>
+            </ul>
+          </div>
+          <div class="role">
+            <div class="role-head">
+              <h3>Earlier roles <span>· Android Developer</span></h3>
+              <span class="period">Jun 2013 – Dec 2015</span>
+            </div>
+            <ul class="early">
+              <li><b>Moselay Media Development</b><span>Jul – Dec 2015</span></li>
+              <li><b>AFIT</b><span>Feb – Jul 2015</span></li>
+              <li><b>Revi Apps <span class="muted">(part-time)</span></b><span>Sep 2014 – Jun 2015</span></li>
+              <li><b>Innovation Waves</b><span>Jun 2013 – Feb 2015</span></li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <h2>Selected projects</h2>
+        <div class="projects">
+          <div class="area product">
+            <h4>Azan Munich · iOS &amp; Android</h4>
+            <p>Prayer-times app for Munich with shared Kotlin Multiplatform logic, native Jetpack Compose and SwiftUI
+              screens, and Firebase. Live on Google Play and the App Store, 1,000+ downloads.</p>
+          </div>
+          <div class="area product">
+            <h4>Yelp Reads · hackathon winner</h4>
+            <p>Employee-profile feature for sharing books and interests. Won the European judges' first-choice award,
+              reached 190+ employees (13%+ adoption) and became a permanent feature.</p>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <h2>Technical skills</h2>
+        <dl class="skills">
+          <dt>Languages</dt>
+          <dd><span class="chip key">Kotlin</span><span class="chip">Java</span><span class="chip">Swift</span><span class="chip">Python</span></dd>
+          <dt>Android</dt>
+          <dd><span class="chip key">Jetpack Compose</span><span class="chip key">AndroidX Navigation</span><span class="chip">MVI / MVP</span><span class="chip">Coroutines</span><span class="chip">RxJava</span><span class="chip">Koin</span><span class="chip">Retrofit</span></dd>
+          <dt>Cross-platform</dt>
+          <dd><span class="chip key">Kotlin Multiplatform</span><span class="chip">SwiftUI</span></dd>
+          <dt>Developer tools</dt>
+          <dd><span class="chip key">AI agent tooling</span><span class="chip key">ASM / JVM bytecode</span><span class="chip">Gradle plugins</span><span class="chip">Custom Lint</span><span class="chip">Jenkins CI/CD</span></dd>
+          <dt>Testing</dt>
+          <dd><span class="chip key">Espresso</span><span class="chip">Kakao</span><span class="chip">Compose UI testing</span><span class="chip key">Macrobenchmark</span><span class="chip">Firebase Test Lab</span></dd>
+          <dt>Observability</dt>
+          <dd><span class="chip">Splunk</span><span class="chip">Bugsnag</span><span class="chip">Android Vitals</span><span class="chip">OpenTelemetry</span></dd>
+        </dl>
+      </section>
+
+      <section class="two">
+        <div>
+          <h2>Education &amp; certification</h2>
+          <p><b>BSc, Information Technology and Computing</b><br><span class="muted">Arab Open University ·
+              2009 – 2013</span></p>
+          <p><b>Oracle Certified Associate, Java SE 7 Programmer</b><br><span class="muted">Oracle · 2013</span></p>
+        </div>
+        <div>
+          <h2>Languages &amp; citizenship</h2>
+          <p>Arabic (native) · English (fluent) · German (B1)</p>
+          <p class="muted">German and Egyptian citizenship</p>
+        </div>
+      </section>
+    </div>
+    <div class="footer"><span>Abdullah Essa · Staff Software Engineer</span><span>abdallaadelessa.github.io · 2 / 2</span></div>
+  </div>
+</body>
+
+</html>
